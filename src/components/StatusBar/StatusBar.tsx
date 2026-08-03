@@ -22,12 +22,12 @@ export function StatusBar() {
     <footer className={styles.bar}>
       <div className={styles.group}>
         <span>Tool: {toolLabel}</span>
-        {hasDocument && (
+        {hasBaseImage && (
           <span>
             Original: {originalWidth}×{originalHeight}px
           </span>
         )}
-        {hasBaseImage && (
+        {hasDocument && (
           <span>
             Canvas: {canvasWidth}×{canvasHeight}px
           </span>
