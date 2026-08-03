@@ -1,0 +1,47 @@
+.toolbar {
+  width: 56px;
+  flex-shrink: 0;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  gap: 4px;
+}
+
+.toolButton {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.toolButton:hover:not(:disabled) {
+  background: var(--bg-panel-soft);
+  color: var(--text-primary);
+}
+
+.toolButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.active {
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.active:hover:not(:disabled) {
+  background: var(--purple-soft);
+  color: var(--purple);
+}

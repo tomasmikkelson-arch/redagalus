@@ -1,0 +1,59 @@
+.bar {
+  height: 30px;
+  flex-shrink: 0;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.zoomButton {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.zoomButton:hover {
+  background: var(--bg-panel-soft);
+  color: var(--text-primary);
+}
+
+.zoomValue {
+  min-width: 38px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.textLink {
+  border: none;
+  background: transparent;
+  color: var(--purple);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+.unsaved {
+  color: var(--orange);
+}
+
+.saved {
+  color: var(--success);
+}
