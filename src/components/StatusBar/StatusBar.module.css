@@ -44,7 +44,7 @@
 .textLink {
   border: none;
   background: transparent;
-  color: var(--purple);
+  color: var(--accent);
   cursor: pointer;
   font-weight: 600;
   font-size: 11.5px;

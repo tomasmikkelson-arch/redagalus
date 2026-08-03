@@ -69,9 +69,9 @@
 }
 
 .formatButtonActive {
-  border-color: var(--purple);
-  color: var(--purple);
-  background: var(--purple-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .checkboxRow {
@@ -103,9 +103,9 @@
 }
 
 .lockButton[aria-pressed='true'] {
-  color: var(--purple);
-  border-color: var(--purple);
-  background: var(--purple-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .downloadButton {

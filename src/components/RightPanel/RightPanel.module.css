@@ -35,8 +35,8 @@
 }
 
 .tabActive {
-  color: var(--purple);
-  border-bottom-color: var(--purple);
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .content {
@@ -121,9 +121,9 @@
 }
 
 .alignButton.active {
-  background: var(--purple-soft);
-  border-color: var(--purple);
-  color: var(--purple);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .layerRow {
@@ -141,8 +141,8 @@
 }
 
 .layerRowActive {
-  background: var(--purple-soft);
-  border-color: rgba(138, 49, 239, 0.25);
+  background: var(--accent-soft);
+  border-color: rgba(0, 115, 234, 0.25);
 }
 
 .layerIcon {
@@ -210,8 +210,8 @@
 }
 
 .historyItemActive {
-  background: var(--purple-soft);
-  color: var(--purple);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -224,7 +224,7 @@
 }
 
 .historyItemActive .historyDot {
-  background: var(--purple);
+  background: var(--accent);
 }
 
 .opacityValue {

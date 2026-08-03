@@ -297,7 +297,7 @@ export function PropertiesPanel() {
           <Field label="Fill">
             <input
               type="color"
-              value={selection.fill ?? '#8A31EF'}
+              value={selection.fill ?? '#0073EA'}
               onChange={(e) => editorEngine.updateSelectionProp({ fill: e.target.value })}
               onBlur={() => editorEngine.commitSelectionChange()}
             />
@@ -305,7 +305,7 @@ export function PropertiesPanel() {
           <Field label="Stroke">
             <input
               type="color"
-              value={selection.stroke ?? '#191919'}
+              value={selection.stroke ?? '#323338'}
               onChange={(e) => editorEngine.updateSelectionProp({ stroke: e.target.value })}
               onBlur={() => editorEngine.commitSelectionChange()}
             />
@@ -389,7 +389,7 @@ export function PropertiesPanel() {
           <Field label="Color">
             <input
               type="color"
-              value={selection.fill ?? '#191919'}
+              value={selection.fill ?? '#323338'}
               onChange={(e) => editorEngine.updateSelectionProp({ fill: e.target.value })}
               onBlur={() => editorEngine.commitSelectionChange()}
             />

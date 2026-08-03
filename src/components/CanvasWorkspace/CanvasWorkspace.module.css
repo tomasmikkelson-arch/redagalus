@@ -42,8 +42,8 @@
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: var(--purple-soft);
-  color: var(--purple);
+  background: var(--accent-soft);
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -70,9 +70,9 @@
 .dropOverlay {
   position: absolute;
   inset: 8px;
-  border: 2px dashed var(--purple);
+  border: 2px dashed var(--accent);
   border-radius: var(--radius-lg);
-  background: rgba(138, 49, 239, 0.06);
+  background: rgba(0, 115, 234, 0.06);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -84,7 +84,7 @@
   align-items: center;
   gap: 8px;
   background: var(--bg-panel);
-  color: var(--purple);
+  color: var(--accent);
   padding: 10px 18px;
   border-radius: var(--radius-md);
   font-weight: 600;

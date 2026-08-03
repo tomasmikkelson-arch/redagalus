@@ -22,8 +22,8 @@
 }
 
 .presetCardActive {
-  border-color: var(--purple);
-  background: var(--purple-soft);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .presetLabel {
@@ -85,7 +85,7 @@
 }
 
 .fitButtonActive {
-  border-color: var(--purple);
-  color: var(--purple);
-  background: var(--purple-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }

@@ -41,7 +41,7 @@ Typical flow: open RedaGalus → drag in a photo → make quick edits → export
 - **Vite** — dev server and static production build (perfect fit for GitHub Pages)
 - **Zustand** — small, dependency-light UI/editor state store
 - **Fabric.js v7** — canvas object model (selection, transforms, text, shapes, filters). Chosen over a raw `<canvas>` implementation because it already solves object selection, transform handles, text editing, and serialization reliably, letting the MVP focus on the editing tools themselves rather than re-building canvas interaction primitives.
-- **CSS Modules** — scoped, dependency-free styling using the RedaGalus design tokens (no Tailwind runtime needed for a UI this size)
+- **CSS Modules** — scoped, dependency-free styling using the RedaGalus design tokens (no Tailwind runtime needed for a UI this size). The token set (color, radius, shadow, typography) is reworked after monday.com's open-source **Vibe Design System**: a `#0073EA` interactive blue, neutral cool-gray surfaces, generous 8/12/20px radii, and soft diffused shadows.
 - Hand-built SVG icon set (single consistent stroke style, no external icon library)
 
 All image processing (crop, eraser, blur/pixelate, filters, export) runs through the browser's 2D canvas APIs — no server-side or AI image processing of any kind.

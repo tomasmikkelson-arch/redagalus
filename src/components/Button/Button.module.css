@@ -26,12 +26,12 @@
 }
 
 .primary {
-  background: var(--purple);
+  background: var(--accent);
   color: #fff;
 }
 
 .primary:hover:not(:disabled) {
-  background: var(--purple-hover);
+  background: var(--accent-hover);
 }
 
 .secondary {
