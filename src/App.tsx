@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { MenuBar } from './components/MenuBar/MenuBar'
 import { Toolbar } from './components/Toolbar/Toolbar'
 import { CanvasWorkspace } from './components/CanvasWorkspace/CanvasWorkspace'
@@ -18,6 +18,7 @@ import styles from './App.module.css'
 function App() {
   const activeModal = useEditorStore((s) => s.activeModal)
   const openModal = useEditorStore((s) => s.openModal)
+  const unsavedChanges = useEditorStore((s) => s.unsavedChanges)
   const importInputRef = useRef<HTMLInputElement>(null)
   const projectInputRef = useRef<HTMLInputElement>(null)
 
@@ -25,6 +26,16 @@ function App() {
   const openImport = useCallback(() => importInputRef.current?.click(), [])
 
   useKeyboardShortcuts(openExportModal, openImport)
+
+  useEffect(() => {
+    const protect = (event: BeforeUnloadEvent) => {
+      if (!unsavedChanges) return
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    window.addEventListener('beforeunload', protect)
+    return () => window.removeEventListener('beforeunload', protect)
+  }, [unsavedChanges])
 
   return (
     <div className={styles.app}>

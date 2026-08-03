@@ -12,7 +12,8 @@ export function CanvasWorkspace() {
   const [dragActive, setDragActive] = useState(false)
   const [importError, setImportError] = useState<string | null>(null)
 
-  const hasImage = useEditorStore((s) => s.hasImage)
+  const hasDocument = useEditorStore((s) => s.hasDocument)
+  const hasBaseImage = useEditorStore((s) => s.hasBaseImage)
   const zoom = useEditorStore((s) => s.zoom)
   const dottedBackgroundVisible = useEditorStore((s) => s.dottedBackgroundVisible)
   const activeTool = useEditorStore((s) => s.activeTool)
@@ -60,7 +61,7 @@ export function CanvasWorkspace() {
       >
         <canvas ref={canvasRef} />
 
-        {!hasImage && (
+        {!hasDocument && (
           <div className={styles.emptyState}>
             <div className={styles.illustration} aria-hidden="true">
               <Icon name="image" size={40} />
@@ -98,7 +99,7 @@ export function CanvasWorkspace() {
         )}
       </div>
 
-      {(activeTool === 'crop' || activeTool === 'blur') && hasImage && (
+      {(activeTool === 'crop' || activeTool === 'blur') && hasBaseImage && (
         <div className={styles.actionBar}>
           <span className={styles.actionLabel}>
             {activeTool === 'crop' ? 'Adjust the crop boundary, then apply.' : 'Position the region to blur or pixelate.'}

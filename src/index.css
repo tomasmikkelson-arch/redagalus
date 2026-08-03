@@ -1,35 +1,21 @@
-:root {
-  /* Vibe-inspired brand palette (monday.com Vibe Design System) */
-  --accent: #0073ea;
-  --accent-hover: #0060b9;
-  --accent-soft: rgba(0, 115, 234, 0.1);
-  --vibe-red: #e2445c;
-  --vibe-orange: #fdab3d;
-  --vibe-yellow: #ffcb00;
-  --vibe-green: #00c875;
-  --vibe-purple: #a25ddc;
-  --orange: #fdab3d;
-  --ink: #323338;
-
-  --bg-app: #f6f7fb;
-  --bg-panel: #ffffff;
-  --bg-panel-soft: #f5f6f8;
-  --bg-workspace: #eef0f5;
-  --border: #e6e9ef;
-  --border-strong: #d0d4e4;
-  --text-primary: #323338;
-  --text-secondary: #676879;
-  --text-muted: #9699a6;
-  --text-on-accent: #ffffff;
-  --danger: #e2445c;
-  --success: #00c875;
-  --shadow-sm: 0 1px 2px rgba(35, 40, 65, 0.05);
-  --shadow-md: 0 8px 24px rgba(35, 40, 65, 0.1);
-  --shadow-lg: 0 20px 56px rgba(35, 40, 65, 0.18);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --focus-ring: 0 0 0 3px rgba(0, 115, 234, 0.3);
+ :root {
+  --brand-primary: #8a31ef;
+  --brand-primary-hover: #7424d5;
+  --brand-primary-soft: rgba(138, 49, 239, 0.12);
+  --brand-orange: #ff6016;
+  --brand-lime: #cafc01;
+  --ink: #191919;
+  --accent: var(--brand-primary);
+  --accent-hover: var(--brand-primary-hover);
+  --accent-soft: var(--brand-primary-soft);
+  --orange: var(--brand-orange);
+  --bg-app: #f5f3f7; --bg-panel: #ffffff; --bg-panel-soft: #f7f5f9; --bg-workspace: #e9e7ec;
+  --border: #e4e0e8; --border-strong: #c9c3ce;
+  --text-primary: #191919; --text-secondary: #625d68; --text-muted: #89838f; --text-on-accent: #fff;
+  --danger: #d83a52; --success: #2d8a58;
+  --shadow-sm: 0 1px 2px rgba(25,25,25,.06); --shadow-md: 0 8px 24px rgba(25,25,25,.1); --shadow-lg: 0 20px 56px rgba(25,25,25,.18);
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 20px;
+  --focus-ring: 0 0 0 3px rgba(138,49,239,.28);
   color-scheme: light;
 }
 

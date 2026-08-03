@@ -6,7 +6,8 @@ import styles from './StatusBar.module.css'
 
 export function StatusBar() {
   const zoom = useEditorStore((s) => s.zoom)
-  const hasImage = useEditorStore((s) => s.hasImage)
+  const hasBaseImage = useEditorStore((s) => s.hasBaseImage)
+  const hasDocument = useEditorStore((s) => s.hasDocument)
   const originalWidth = useEditorStore((s) => s.originalWidth)
   const originalHeight = useEditorStore((s) => s.originalHeight)
   const canvasWidth = useEditorStore((s) => s.canvasWidth)
@@ -21,12 +22,12 @@ export function StatusBar() {
     <footer className={styles.bar}>
       <div className={styles.group}>
         <span>Tool: {toolLabel}</span>
-        {hasImage && (
+        {hasDocument && (
           <span>
             Original: {originalWidth}×{originalHeight}px
           </span>
         )}
-        {hasImage && (
+        {hasBaseImage && (
           <span>
             Canvas: {canvasWidth}×{canvasHeight}px
           </span>
@@ -38,7 +39,7 @@ export function StatusBar() {
         )}
       </div>
       <div className={styles.group}>
-        {hasImage && <span className={unsavedChanges ? styles.unsaved : styles.saved}>{unsavedChanges ? 'Unsaved changes' : 'All changes saved'}</span>}
+        {hasDocument && <span className={unsavedChanges ? styles.unsaved : styles.saved}>{unsavedChanges ? 'Unsaved changes' : 'All changes saved'}</span>}
         <button className={styles.zoomButton} onClick={() => editorEngine.zoomOut()} aria-label="Zoom out">
           <Icon name="zoom-out" size={14} />
         </button>

@@ -26,7 +26,7 @@
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: linear-gradient(135deg, var(--accent), var(--vibe-purple));
+  background: linear-gradient(135deg, var(--accent), var(--brand-orange));
   flex-shrink: 0;
 }
 

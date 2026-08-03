@@ -29,6 +29,7 @@ interface HistorySnapshot {
   id: string
   label: string
   json: string
+  document: { hasDocument: boolean; hasBaseImage: boolean; width: number; height: number; imageName: string }
 }
 
 export class EditorEngine {
@@ -123,6 +124,7 @@ export class EditorEngine {
   }
 
   async loadImageFromFile(file: File): Promise<void> {
+    if (useEditorStore.getState().unsavedChanges && !window.confirm('Replace the current document and discard unsaved changes?')) return
     const error = this.validateFile(file)
     if (error) {
       this.onImportError?.(error)
@@ -134,15 +136,19 @@ export class EditorEngine {
       reader.onerror = () => reject(reader.error)
       reader.readAsDataURL(file)
     })
-    await this.loadImageFromURL(url, file.name)
+    try {
+      await this.loadImageFromURL(url, file.name)
+      this.onImportError?.('')
+    } catch {
+      this.onImportError?.('This image could not be decoded. Try exporting it again as PNG, JPG, or WebP.')
+    }
   }
 
   async loadImageFromURL(url: string, name: string): Promise<void> {
     const canvas = this.canvas
     if (!canvas) return
     const img = await FabricImage.fromURL(url, { crossOrigin: 'anonymous' })
-    const existing = this.getBaseImage()
-    if (existing) canvas.remove(existing)
+    canvas.clear()
 
     const meta: MetaObject = img as MetaObject
     meta.redagalus = { id: BASE_IMAGE_ID, name: 'Background photo', kind: 'image' }
@@ -160,7 +166,7 @@ export class EditorEngine {
     canvas.setActiveObject(img)
 
     const state = useEditorStore.getState()
-    state.setHasImage(true, name, img.width, img.height)
+    state.setDocument(true, true, name, img.width, img.height)
     state.setCanvasSize(img.width, img.height)
     state.setUnsavedChanges(true)
 
@@ -182,11 +188,25 @@ export class EditorEngine {
     canvas.clear()
     const state = useEditorStore.getState()
     state.resetProject()
+    state.setDocument(true, false, 'Untitled', width, height)
     state.setCanvasSize(width, height)
+    this.addArtboard(width, height)
     this.history = []
     this.historyIndex = -1
     this.pushHistory('New project', true)
+    state.setUnsavedChanges(true)
     this.fitToWorkspace()
+  }
+
+  private addArtboard(width: number, height: number) {
+    if (!this.canvas) return
+    const artboard = new Rect({
+      left: 0, top: 0, width, height, originX: 'left', originY: 'top',
+      fill: '#ffffff', stroke: '#d8d4df', strokeWidth: 1,
+      selectable: false, evented: false,
+    })
+    this.canvas.add(artboard)
+    this.canvas.sendObjectToBack(artboard)
   }
 
   resetProject() {
@@ -204,7 +224,11 @@ export class EditorEngine {
   setTool(tool: ToolId) {
     const canvas = this.canvas
     if (!canvas) return
-    const prevTool = useEditorStore.getState().activeTool
+    const current = useEditorStore.getState()
+    const documentTools: ToolId[] = ['select', 'text', 'brush', 'shapes']
+    const imageTools: ToolId[] = ['crop', 'eraser', 'blur', 'transform', 'frame']
+    if ((documentTools.includes(tool) && !current.hasDocument) || (imageTools.includes(tool) && !current.hasBaseImage)) return
+    const prevTool = current.activeTool
 
     if (prevTool === 'crop' && tool !== 'crop') this.cancelCrop()
     if (prevTool === 'blur' && tool !== 'blur') this.cancelBlurRegion()
@@ -486,10 +510,10 @@ export class EditorEngine {
       originX: 'left',
       originY: 'top',
       fill: 'rgba(0,0,0,0)',
-      stroke: '#0073EA',
+      stroke: '#8A31EF',
       strokeWidth: 2 / zoom,
       strokeDashArray: [6, 4],
-      cornerColor: '#0073EA',
+      cornerColor: '#8A31EF',
       cornerStyle: 'circle',
       transparentCorners: false,
       lockRotation: true,
@@ -539,7 +563,7 @@ export class EditorEngine {
     this.removeCropOverlay()
     const state = useEditorStore.getState()
     state.setCanvasSize(cropped.width, cropped.height)
-    state.setHasImage(true, state.imageName, cropped.width, cropped.height)
+    state.setDocument(true, true, state.imageName, cropped.width, cropped.height)
     state.setUnsavedChanges(true)
     this.fitToWorkspace()
     this.pushHistory('Crop applied')
@@ -577,10 +601,10 @@ export class EditorEngine {
       originX: 'left',
       originY: 'top',
       fill: 'rgba(138,49,239,0.18)',
-      stroke: '#0073EA',
+      stroke: '#8A31EF',
       strokeWidth: 2 / canvas.getZoom(),
       strokeDashArray: [6, 4],
-      cornerColor: '#0073EA',
+      cornerColor: '#8A31EF',
       cornerStyle: 'circle',
       transparentCorners: false,
     })
@@ -632,7 +656,7 @@ export class EditorEngine {
 
   addText() {
     const canvas = this.canvas
-    if (!canvas) return
+    if (!canvas || !useEditorStore.getState().hasDocument) return
     const state = useEditorStore.getState()
     const center = canvas.getCenterPoint()
     const text = new IText('Double-click to edit', {
@@ -656,7 +680,7 @@ export class EditorEngine {
 
   addShape(kind: ShapeKind, at?: Point) {
     const canvas = this.canvas
-    if (!canvas) return
+    if (!canvas || !useEditorStore.getState().hasDocument) return
     const state = useEditorStore.getState()
     const center = at ?? canvas.getCenterPoint()
     let shape: FabricObject
@@ -1054,7 +1078,11 @@ export class EditorEngine {
     if (!canvas) return
     const json = JSON.stringify(canvas.toObject(['redagalus', 'selectable', 'evented']))
     this.history = this.history.slice(0, this.historyIndex + 1)
-    this.history.push({ id: makeId('history'), label, json })
+    const state = useEditorStore.getState()
+    this.history.push({ id: makeId('history'), label, json, document: {
+      hasDocument: state.hasDocument, hasBaseImage: state.hasBaseImage,
+      width: state.canvasWidth, height: state.canvasHeight, imageName: state.imageName,
+    } })
     this.historyIndex = this.history.length - 1
     if (!isInitial) useEditorStore.getState().setUnsavedChanges(true)
     this.syncHistoryStore()
@@ -1077,24 +1105,28 @@ export class EditorEngine {
   undo() {
     if (!this.canUndo()) return
     this.historyIndex -= 1
-    this.restoreSnapshot(this.history[this.historyIndex].json)
+    this.restoreSnapshot(this.history[this.historyIndex])
   }
 
   redo() {
     if (!this.canRedo()) return
     this.historyIndex += 1
-    this.restoreSnapshot(this.history[this.historyIndex].json)
+    this.restoreSnapshot(this.history[this.historyIndex])
   }
 
-  private restoreSnapshot(json: string) {
+  private restoreSnapshot(snapshot: HistorySnapshot) {
     const canvas = this.canvas
     if (!canvas) return
     this.suppressHistory = true
-    canvas.loadFromJSON(JSON.parse(json)).then(() => {
+    canvas.loadFromJSON(JSON.parse(snapshot.json)).then(() => {
       canvas.requestRenderAll()
       this.suppressHistory = false
       this.refreshLayers()
       this.syncHistoryStore()
+      const d = snapshot.document
+      useEditorStore.getState().setDocument(d.hasDocument, d.hasBaseImage, d.imageName, d.width, d.height)
+      useEditorStore.getState().setCanvasSize(d.width, d.height)
+      useEditorStore.getState().setSelection(null)
       const img = this.getBaseImage()
       if (img) {
         img.setCoords()
@@ -1122,7 +1154,7 @@ export class EditorEngine {
     const srcH = state.canvasHeight
     const targetW = opts.width ?? srcW
     const targetH = opts.height ?? srcH
-    const multiplier = targetW / (srcW || 1)
+    if (!state.hasDocument || srcW < 1 || srcH < 1 || targetW < 1 || targetH < 1) return null
 
     const previousBg = canvas.backgroundColor
     if (opts.format !== 'png' || !opts.transparentBackground) {
@@ -1136,22 +1168,24 @@ export class EditorEngine {
     const previousVpt = canvas.viewportTransform.slice() as typeof canvas.viewportTransform
     canvas.viewportTransform = [1, 0, 0, 1, 0, 0]
 
-    const dataUrl = canvas.toDataURL({
-      format: opts.format,
-      quality: opts.quality,
+    const rendered = canvas.toCanvasElement(1, {
       left: 0,
       top: 0,
       width: srcW,
       height: srcH,
-      multiplier: Number.isFinite(multiplier) && multiplier > 0 ? multiplier : 1,
       filter: (obj) => !(obj as MetaObject).redagalus?.excludeFromExport,
     })
+
+    const output = document.createElement('canvas')
+    output.width = Math.round(targetW)
+    output.height = Math.round(targetH)
+    output.getContext('2d')!.drawImage(rendered, 0, 0, output.width, output.height)
+    const dataUrl = output.toDataURL(`image/${opts.format}`, opts.quality)
 
     canvas.viewportTransform = previousVpt
     canvas.backgroundColor = previousBg
     if (activeObj) canvas.setActiveObject(activeObj)
     canvas.requestRenderAll()
-    void targetH
     return dataUrl
   }
 
@@ -1176,6 +1210,8 @@ export class EditorEngine {
     return JSON.stringify({
       app: 'RedaGalus',
       version: 1,
+      hasDocument: state.hasDocument,
+      hasBaseImage: state.hasBaseImage,
       canvasWidth: state.canvasWidth,
       canvasHeight: state.canvasHeight,
       imageName: state.imageName,
@@ -1194,12 +1230,16 @@ export class EditorEngine {
     link.click()
     document.body.removeChild(link)
     URL.revokeObjectURL(url)
+    useEditorStore.getState().setUnsavedChanges(false)
   }
 
   async loadProjectFromFile(file: File) {
     const text = await file.text()
-    const parsed = JSON.parse(text)
-    if (parsed.app !== 'RedaGalus' || !parsed.objects) throw new Error('Not a valid RedaGalus project file.')
+    let parsed: Record<string, unknown>
+    try { parsed = JSON.parse(text) as Record<string, unknown> } catch { this.onImportError?.('This project file is not valid JSON.'); return }
+    if (parsed.app !== 'RedaGalus' || parsed.version !== 1 || !parsed.objects || !Number.isFinite(parsed.canvasWidth) || !Number.isFinite(parsed.canvasHeight)) {
+      this.onImportError?.('This is not a supported RedaGalus project file.'); return
+    }
     const canvas = this.canvas
     if (!canvas) return
     this.suppressHistory = true
@@ -1207,8 +1247,11 @@ export class EditorEngine {
     canvas.requestRenderAll()
     this.suppressHistory = false
     const state = useEditorStore.getState()
-    state.setHasImage(true, parsed.imageName ?? 'project', parsed.canvasWidth, parsed.canvasHeight)
-    state.setCanvasSize(parsed.canvasWidth, parsed.canvasHeight)
+    const width = parsed.canvasWidth as number
+    const height = parsed.canvasHeight as number
+    const hasBaseImage = Boolean(parsed.hasBaseImage ?? this.getBaseImage())
+    state.setDocument(true, hasBaseImage, String(parsed.imageName ?? 'project'), width, height)
+    state.setCanvasSize(width, height)
     this.history = []
     this.historyIndex = -1
     this.pushHistory('Project opened', true)

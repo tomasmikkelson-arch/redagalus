@@ -15,9 +15,9 @@ const KIND_ICON: Record<string, IconName> = {
 export function LayersPanel() {
   const layers = useEditorStore((s) => s.layers)
   const activeLayerId = useEditorStore((s) => s.activeLayerId)
-  const hasImage = useEditorStore((s) => s.hasImage)
+  const hasDocument = useEditorStore((s) => s.hasDocument)
 
-  if (!hasImage) {
+  if (!hasDocument) {
     return <p className={styles.emptyHint}>Upload an image to start building layers.</p>
   }
 

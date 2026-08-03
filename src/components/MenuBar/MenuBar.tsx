@@ -103,7 +103,7 @@ export function MenuBar({ onImportClick, onOpenProjectClick }: MenuBarProps) {
         store.setExportFormatHint('png')
         store.openModal('export')
       },
-      disabled: !store.hasImage,
+      disabled: !store.hasDocument,
     },
     {
       label: 'Export as JPG',
@@ -111,12 +111,12 @@ export function MenuBar({ onImportClick, onOpenProjectClick }: MenuBarProps) {
         store.setExportFormatHint('jpeg')
         store.openModal('export')
       },
-      disabled: !store.hasImage,
+      disabled: !store.hasDocument,
       separatorAfter: true,
     },
-    { label: 'Save project locally', onClick: () => editorEngine.downloadProject(store.imageName || 'redagalus-project'), disabled: !store.hasImage },
+    { label: 'Save project locally', onClick: () => editorEngine.downloadProject(store.imageName || 'redagalus-project'), disabled: !store.hasDocument },
     { label: 'Open saved project', onClick: onOpenProjectClick, separatorAfter: true },
-    { label: 'Reset project', onClick: () => { if (confirm('Reset the current project? This cannot be undone.')) editorEngine.resetProject() }, disabled: !store.hasImage },
+    { label: 'Reset project', onClick: () => { if (confirm('Reset the current project? This cannot be undone.')) editorEngine.resetProject() }, disabled: !store.hasDocument },
   ]
 
   const editMenu: MenuItemDef[] = [
@@ -133,7 +133,7 @@ export function MenuBar({ onImportClick, onOpenProjectClick }: MenuBarProps) {
     { label: 'Zoom out', shortcut: '-', onClick: () => editorEngine.zoomOut() },
     { label: 'Actual size', shortcut: '1', onClick: () => editorEngine.actualSize() },
     { label: 'Fit image to workspace', shortcut: '0', onClick: () => editorEngine.fitToWorkspace(), separatorAfter: true },
-    { label: 'Center image', onClick: () => editorEngine.centerImage(), disabled: !store.hasImage, separatorAfter: true },
+    { label: 'Center image', onClick: () => editorEngine.centerImage(), disabled: !store.hasDocument, separatorAfter: true },
     { label: store.leftPanelVisible ? 'Hide left panel' : 'Show left panel', onClick: () => store.toggleLeftPanel() },
     { label: store.rightPanelVisible ? 'Hide right panel' : 'Show right panel', onClick: () => store.toggleRightPanel() },
     { label: store.dottedBackgroundVisible ? 'Hide dotted background' : 'Show dotted background', onClick: () => store.toggleDottedBackground() },
@@ -157,7 +157,7 @@ export function MenuBar({ onImportClick, onOpenProjectClick }: MenuBarProps) {
       <Menu label="View" items={viewMenu} openId={openId} setOpenId={setOpenId} />
       <Menu label="Help" items={helpMenu} openId={openId} setOpenId={setOpenId} />
       <span className={styles.spacer} />
-      {store.hasImage && (
+      {store.hasDocument && (
         <button className={styles.menuButton} onClick={() => store.openModal('export')}>
           <Icon name="download" size={14} /> Export
         </button>

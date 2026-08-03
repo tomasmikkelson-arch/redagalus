@@ -55,7 +55,7 @@ export function useKeyboardShortcuts(openExportModal: () => void, openImport: ()
       }
       if (mod && e.key.toLowerCase() === 's') {
         e.preventDefault()
-        if (useEditorStore.getState().hasImage) openExportModal()
+        if (useEditorStore.getState().hasDocument) openExportModal()
         return
       }
 

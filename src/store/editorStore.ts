@@ -29,7 +29,8 @@ interface EditorState {
   rightPanelVisible: boolean
   dottedBackgroundVisible: boolean
   activeModal: ModalId
-  hasImage: boolean
+  hasDocument: boolean
+  hasBaseImage: boolean
   imageName: string
   originalWidth: number
   originalHeight: number
@@ -60,7 +61,7 @@ interface EditorState {
   toggleDottedBackground: () => void
   openModal: (modal: ModalId) => void
   closeModal: () => void
-  setHasImage: (v: boolean, name?: string, width?: number, height?: number) => void
+  setDocument: (hasDocument: boolean, hasBaseImage?: boolean, name?: string, width?: number, height?: number) => void
   setCanvasSize: (w: number, h: number) => void
   setLayers: (layers: LayerInfo[]) => void
   setActiveLayerId: (id: string | null) => void
@@ -89,7 +90,8 @@ export const useEditorStore = create<EditorState>((set) => ({
   rightPanelVisible: true,
   dottedBackgroundVisible: true,
   activeModal: null,
-  hasImage: false,
+  hasDocument: false,
+  hasBaseImage: false,
   imageName: '',
   originalWidth: 0,
   originalHeight: 0,
@@ -100,14 +102,14 @@ export const useEditorStore = create<EditorState>((set) => ({
   history: [],
   historyIndex: -1,
   selection: null,
-  brushColor: '#0073EA',
+  brushColor: '#8A31EF',
   brushSize: 12,
   brushOpacity: 1,
   eraserSize: 24,
   blurIntensity: 12,
   shapeKind: 'rectangle',
-  shapeFill: '#0073EA',
-  shapeStroke: '#323338',
+  shapeFill: '#8A31EF',
+  shapeStroke: '#191919',
   shapeStrokeWidth: 2,
   unsavedChanges: false,
   rightPanelTab: 'properties',
@@ -120,9 +122,10 @@ export const useEditorStore = create<EditorState>((set) => ({
   toggleDottedBackground: () => set((s) => ({ dottedBackgroundVisible: !s.dottedBackgroundVisible })),
   openModal: (modal) => set({ activeModal: modal }),
   closeModal: () => set({ activeModal: null }),
-  setHasImage: (v, name, width, height) =>
+  setDocument: (hasDocument, hasBaseImage = false, name, width, height) =>
     set({
-      hasImage: v,
+      hasDocument,
+      hasBaseImage,
       imageName: name ?? '',
       originalWidth: width ?? 0,
       originalHeight: height ?? 0,
@@ -148,7 +151,8 @@ export const useEditorStore = create<EditorState>((set) => ({
     set({ leftPanelVisible: true, rightPanelVisible: true, dottedBackgroundVisible: true, rightPanelTab: 'properties' }),
   resetProject: () =>
     set({
-      hasImage: false,
+      hasDocument: false,
+  hasBaseImage: false,
       imageName: '',
       originalWidth: 0,
       originalHeight: 0,

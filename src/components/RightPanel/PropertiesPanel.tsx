@@ -17,7 +17,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 export function PropertiesPanel() {
   const selection = useEditorStore((s) => s.selection)
   const activeTool = useEditorStore((s) => s.activeTool)
-  const hasImage = useEditorStore((s) => s.hasImage)
+  const hasDocument = useEditorStore((s) => s.hasDocument)
+  const hasBaseImage = useEditorStore((s) => s.hasBaseImage)
   const canvasWidth = useEditorStore((s) => s.canvasWidth)
   const canvasHeight = useEditorStore((s) => s.canvasHeight)
   const brushColor = useEditorStore((s) => s.brushColor)
@@ -157,7 +158,7 @@ export function PropertiesPanel() {
     )
   }
 
-  if (activeTool === 'transform' && hasImage) {
+  if (activeTool === 'transform' && hasBaseImage) {
     return (
       <div className={styles.section}>
         <h3 className={styles.sectionTitle}>Transform</h3>
@@ -203,7 +204,7 @@ export function PropertiesPanel() {
     )
   }
 
-  if (activeTool === 'frame' && hasImage) {
+  if (activeTool === 'frame' && hasBaseImage) {
     const radius = selection?.cornerRadius ?? 0
     return (
       <div className={styles.section}>
@@ -224,7 +225,7 @@ export function PropertiesPanel() {
   }
 
   if (!selection) {
-    return <p className={styles.emptyHint}>{hasImage ? 'Select an object to see its properties.' : 'Upload an image to begin editing.'}</p>
+    return <p className={styles.emptyHint}>{hasDocument ? 'Select an object to see its properties.' : 'Create a blank document or import an image to begin.'}</p>
   }
 
   return (
@@ -297,7 +298,7 @@ export function PropertiesPanel() {
           <Field label="Fill">
             <input
               type="color"
-              value={selection.fill ?? '#0073EA'}
+              value={selection.fill ?? '#8A31EF'}
               onChange={(e) => editorEngine.updateSelectionProp({ fill: e.target.value })}
               onBlur={() => editorEngine.commitSelectionChange()}
             />

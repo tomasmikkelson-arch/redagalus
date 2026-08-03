@@ -8,7 +8,7 @@ import styles from './NewProjectModal.module.css'
 
 export function NewProjectModal() {
   const closeModal = useEditorStore((s) => s.closeModal)
-  const hasImage = useEditorStore((s) => s.hasImage)
+  const hasDocument = useEditorStore((s) => s.hasDocument)
   const [selectedId, setSelectedId] = useState<string>('custom')
   const [customWidth, setCustomWidth] = useState(1080)
   const [customHeight, setCustomHeight] = useState(1080)
@@ -19,7 +19,7 @@ export function NewProjectModal() {
   const height = preset?.height ?? customHeight
 
   const createBlank = () => {
-    if (hasImage && !confirm('Start a new blank project? Unsaved changes to the current project will be lost.')) return
+    if (hasDocument && !confirm('Start a new blank project? Unsaved changes to the current project will be lost.')) return
     editorEngine.newBlankProject(width, height)
     closeModal()
   }
@@ -39,7 +39,7 @@ export function NewProjectModal() {
           <Button variant="ghost" onClick={closeModal}>
             Cancel
           </Button>
-          {hasImage && (
+          {hasDocument && (
             <Button variant="secondary" onClick={applyToPhoto}>
               Fit current photo
             </Button>
@@ -85,7 +85,7 @@ export function NewProjectModal() {
         </div>
       )}
 
-      {hasImage && (
+      {hasDocument && (
         <div className={styles.fitRow}>
           <span className={styles.fitLabel}>How should the current photo fit?</span>
           <div className={styles.fitOptions}>
